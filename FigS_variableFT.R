@@ -2,6 +2,7 @@
 # BiocManager::install("rhdf5")      # optional: hdf5r (CRAN) is used automatically if rhdf5 is missing
 
 library(tidyverse)
+library(rhdf5)
 
 data_dir <- "C:/Users/ives435/OneDrive - PNNL/Figures_Misc/SSI_Paper_2026/hdf5"
 dataset  <- "raw_data" #raw m/z
@@ -116,8 +117,8 @@ bar_plot <- function(row_name) {
   cols <- d %>% distinct(label, color) %>% deframe()                   # label -> colour from the tibble
   est_lab <- d %>% filter(source == "estimated") %>% pull(label) %>% unique() %>% as.character()
   p <- ggplot(d, aes(factor(charge), intensity, fill = label)) +
-    geom_col(position = position_dodge(width = 0.85), width = 0.8) +   # dodge = side by side, not stacked
-    scale_fill_manual(values = cols, name = NULL) +
+    geom_col(position = position_dodge(width = 0.85), width = 0.8, color="black") +   # dodge = side by side, not stacked
+    scale_fill_manual(values = cols, name = "Flow Rate") +
     scale_y_continuous(breaks = c(0, 50, 100)) +
     coord_cartesian(ylim = c(0, 105), expand = FALSE) +
     labs(x = "Charge", y = "Relative abundance (%)") +

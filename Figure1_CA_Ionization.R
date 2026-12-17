@@ -2,6 +2,7 @@
 # BiocManager::install("rhdf5")      # optional: hdf5r (CRAN) is used automatically if rhdf5 is missing
 
 library(tidyverse)
+library(rhdf5)
 
 data_dir <- "C:/Users/ives435/OneDrive - PNNL/Figures_Misc/SSI_Paper_2026/hdf5"
 dataset  <- "raw_data" #raw m/z
@@ -131,8 +132,8 @@ bar_plot <- function(row_name) {
   cols <- d %>% distinct(label, color) %>% deframe()                   # label -> colour from the tibble
   est_lab <- d %>% filter(source == "estimated") %>% pull(label) %>% unique() %>% as.character()
   ggplot(d, aes(factor(charge), intensity, fill = label)) +
-    geom_col(position = position_dodge(width = 0.85), width = 0.8) +   # dodge = side by side, not stacked
-    scale_fill_manual(values = cols, name = NULL) +
+    geom_col(position = position_dodge(width = 0.85), width = 0.8, color="black") +   # dodge = side by side, not stacked
+    scale_fill_manual(values = cols, name = "Ionization") +
     scale_y_continuous(breaks = c(0, 50, 100)) +
     coord_cartesian(ylim = c(0, 105), expand = FALSE) +
     labs(x = "Charge", y = "Relative abundance (%)") +
@@ -152,7 +153,7 @@ p_bars <- p_bar_top / p_bar_bot
 p_bars
 
 p_final <- (p_mz_top + p_bar_top + p_mz_bot + p_bar_bot) +
-  plot_layout(ncol = 2, widths = c(3, 1)) +
+  plot_layout(ncol = 2, widths = c(2.5, 1)) +
   plot_annotation(tag_levels = "a", tag_suffix = ")") &
   theme(plot.tag = element_text(face = "bold", size = 20))
 p_final
